@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BK Pintar SD</string>
+    <string name="app_subtitle">Human Design &amp; Destiny Matrix Siswa SD</string>
+    <string name="nav_input">Input</string>
+    <string name="nav_dashboard">Dasbor</string>
+    <string name="nav_archive">Arsip</string>
+    <string name="action_new_student">+ Siswa Baru</string>
+    <string name="action_sign_in_google">Masuk dengan Google</string>
+    <string name="action_sign_out">Keluar</string>
+    <string name="ethics_title">Prinsip Etika Konseling &amp; Pendampingan Anak SD (Kelas 1–6)</string>
+    <string name="ethics_body">Pemetaan Human Design dan Destiny Matrix (Matriks Takdir 22 Energi) dirancang sebagai kompas refleksi dan empati pedagogis bagi Guru BK &amp; Wali Kelas untuk memahami keunikan gaya belajar, ritme energi, serta kebutuhan emosi anak. Hasil analisis bukan label kaku, ramalan nasib, maupun diagnosis klinis/psikologis, melainkan mitra observasi harian di kelas.</string>
+    <string name="auth_headline">Pemetaan Karakter &amp; Konseling Siswa SD</string>
+    <string name="auth_subheadline">Masuk dengan akun Google Guru BK / Wali Kelas untuk menyinkronkan arsip profil Human Design, Destiny Matrix 3D, dan jurnal konseling ke Cloud Firestore.</string>
+    <string name="empty_dashboard_title">Siap Memetakan Karakter &amp; Matriks Holografis 3D</string>
+    <string name="empty_dashboard_desc">Isi tanggal lahir siswa di tab Input untuk melihat proyeksi 3D otomatis, atau muat Contoh Data Siswa untuk simulasi instan.</string>
+    <string name="action_load_sample">Contoh Data Siswa</string>
+    <string name="action_save_profile">Simpan Profil &amp; Matriks</string>
+    <string name="action_update_profile">Perbarui Profil &amp; Simpan</string>
+    <string name="action_clear_form">Bersihkan</string>
+    <string name="action_copy_report">Salin Ringkasan</string>
+    <string name="action_print_report">Cetak / Bagikan</string>
+    <string name="action_copy_wa">Salin Pesan WA</string>
+    <string name="action_share_wa">Kirim ke Ortu</string>
+    <string name="assistant_title">Asisten Suara BK</string>
+    <string name="assistant_fab_idle">Asisten AI</string>
+    <string name="assistant_fab_hint">Tekan &amp; Bicara</string>
+    <string name="assistant_fab_speaking">Berbicara…</string>
+    <string name="assistant_fab_loading">Memuat…</string>
+    <string name="cd_app_logo">Ikon BK Pintar SD</string>
+    <string name="cd_ethics_info">Prinsip Etika Konseling</string>
+    <string name="cd_account_menu">Menu Akun Guru BK</string>
+    <string name="cd_assistant_fab">Buka Asisten Suara AI BK Pintar SD</string>
+    <string name="cd_close_sheet">Tutup panel</string>
+</resources>

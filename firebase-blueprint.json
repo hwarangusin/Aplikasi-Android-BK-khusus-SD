@@ -1,0 +1,199 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Profil akun Guru BK atau Wali Kelas yang terautentikasi melalui Google Sign-In.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "UID pengguna Firebase Auth."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Nama tampilan guru."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Alamat email Google terverifikasi."
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "URL foto profil Google atau string kosong."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu pembuatan dokumen di server (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu pembaruan dokumen terakhir di server (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": ["uid", "displayName", "email", "photoURL", "createdAt", "updatedAt"]
+    },
+    "StudentProfile": {
+      "title": "StudentProfile",
+      "description": "Profil karakter siswa SD berbasis Human Design dan Destiny Matrix milik Guru BK.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID Guru BK pemilik arsip siswa."
+        },
+        "nama": {
+          "type": "string",
+          "description": "Nama lengkap siswa SD."
+        },
+        "kelas": {
+          "type": "string",
+          "enum": [
+            "Kelas 1 SD",
+            "Kelas 2 SD",
+            "Kelas 3 SD",
+            "Kelas 4 SD",
+            "Kelas 5 SD",
+            "Kelas 6 SD"
+          ],
+          "description": "Tingkat kelas Sekolah Dasar."
+        },
+        "gender": {
+          "type": "string",
+          "enum": ["Perempuan", "Laki-laki"],
+          "description": "Jenis kelamin siswa."
+        },
+        "tgl": {
+          "type": "integer",
+          "description": "Tanggal lahir (1-31)."
+        },
+        "bln": {
+          "type": "integer",
+          "description": "Bulan lahir (1-12)."
+        },
+        "thn": {
+          "type": "integer",
+          "description": "Tahun lahir siswa (1990-2100)."
+        },
+        "usia": {
+          "type": "integer",
+          "description": "Perkiraan usia siswa dalam tahun (4-20)."
+        },
+        "jamLahir": {
+          "type": "string",
+          "description": "Jam lahir format HH:MM."
+        },
+        "jamDefault": {
+          "type": "boolean",
+          "description": "Menandakan apakah jam lahir menggunakan nilai bawaan 12:00."
+        },
+        "observasiAwal": {
+          "type": "string",
+          "description": "Catatan observasi awal guru di kelas."
+        },
+        "kodeProfil": {
+          "type": "string",
+          "description": "Ringkasan kode profil Human Design & Destiny Matrix."
+        },
+        "hd": {
+          "type": "object",
+          "description": "Data hasil pemetaan Human Design siswa."
+        },
+        "matrix": {
+          "type": "object",
+          "description": "Data 11 simpul angka energi Destiny Matrix siswa."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp server saat profil siswa dibuat (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp server saat profil siswa diperbarui (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "ownerId",
+        "nama",
+        "kelas",
+        "gender",
+        "tgl",
+        "bln",
+        "thn",
+        "usia",
+        "jamLahir",
+        "jamDefault",
+        "observasiAwal",
+        "kodeProfil",
+        "hd",
+        "matrix",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "JournalEntry": {
+      "title": "JournalEntry",
+      "description": "Catatan observasi dan sesi konseling BK untuk satu siswa.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID Guru BK pemilik catatan."
+        },
+        "studentId": {
+          "type": "string",
+          "description": "ID siswa pemilik catatan jurnal."
+        },
+        "tanggal": {
+          "type": "string",
+          "description": "Tanggal observasi format YYYY-MM-DD."
+        },
+        "topik": {
+          "type": "string",
+          "description": "Topik sesi konseling atau perilaku siswa."
+        },
+        "isi": {
+          "type": "string",
+          "description": "Uraian observasi dan rencana tindak lanjut."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp server saat catatan dibuat (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp server saat catatan diperbarui (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "ownerId",
+        "studentId",
+        "tanggal",
+        "topik",
+        "isi",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Dokumen profil privat Guru BK / Wali Kelas (diisolasi per UID)."
+    },
+    "/users/{userId}/students/{studentId}": {
+      "schema": { "$ref": "#/entities/StudentProfile" },
+      "description": "Arsip profil karakter Human Design & Destiny Matrix siswa milik guru."
+    },
+    "/users/{userId}/students/{studentId}/journals/{journalId}": {
+      "schema": { "$ref": "#/entities/JournalEntry" },
+      "description": "Subkoleksi catatan observasi dan konseling BK per siswa."
+    }
+  }
+}

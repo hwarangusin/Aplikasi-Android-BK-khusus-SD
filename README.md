@@ -1,11 +1,13 @@
-<div align="center">
+# BK Pintar SD — Android (Kotlin & Jetpack Compose)
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Aplikasi Android untuk pemetaan karakter, gaya belajar, potensi emosional, dan jurnal konseling siswa Sekolah Dasar (Kelas 1–6) berbasis **Human Design** dan **Destiny Matrix 22 Energi**.
 
-  <h1>Built with AI Studio</h2>
+## Fitur Utama
 
-  <p>The fastest path from prompt to production with Gemini.</p>
-
-  <a href="https://aistudio.google.com/apps">Start building</a>
-
-</div>
+- **Input Data Siswa & Telemetri Langsung**: Formulir data kelahiran siswa SD (Kelas 1–6), pemilih tanggal/jam lahir, catatan observasi awal guru, pemuat contoh data siswa (Aisyah, Raka, Nadia), serta pratinjau otomatis secara real-time.
+- **Dasbor Human Design & Destiny Matrix 3D/2D**:
+  - Profil tipe energi (*Generator*, *Manifesting Generator*, *Projector*, *Manifestor*, *Reflector*), strategi, otoritas, profil peran, dan 5 pusat energi.
+  - Visualisasi interaktif **Hologram 3D** (rotasi sentuh, auto-orbit, urai lapisan Z, reset kamera, dan ketuk simpul) serta **Diagram Oktagram 2D**.
+- **Panduan Pedagogis Guru & Orang Tua + Cetak/Bagikan**: Strategi kelas, saran pengasuhan rumah, salin/bagikan pesan WhatsApp orang tua, serta cetak laporan BK via Android Print Manager.
+- **Arsip Siswa & Jurnal Konseling BK (Cloud Firestore)**: Autentikasi Google Sign-In melalui Jetpack Credential Manager dengan penyimpanan per akun Guru BK di Cloud Firestore, pencarian nama, serta filter kelas dan tipe energi.
+- **Asisten Suara BK (Firebase AI Logic + TextToSpeech)**: Tanya-jawab kontekstual siswa bersama model Gemini (`gemini-3.8-flash`) dilengkapi pembacaan suara berbahasa Indonesia.
